@@ -373,6 +373,12 @@
     "State": "GA"
   },
   {
+    "SchoolID": "ga-discovery-high-school-lawrenceville",
+    "Name": "Discovery High School",
+    "City": "Lawrenceville",
+    "State": "GA"
+  },
+  {
     "SchoolID": "ga-dominion-christian-academy-marietta",
     "Name": "Dominion Christian Academy",
     "City": "Marietta",

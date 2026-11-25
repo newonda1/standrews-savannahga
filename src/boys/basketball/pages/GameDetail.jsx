@@ -216,6 +216,7 @@ function GameDetail() {
         {recordedTeams ? (
           <RecordedBoxScore
             teams={recordedTeams}
+            periodLabels={game.BoxScore.PeriodLabels}
             playerBoxScore={
               <GameBoxScore
                 playerStats={playerStats}

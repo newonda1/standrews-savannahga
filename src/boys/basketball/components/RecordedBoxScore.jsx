@@ -31,17 +31,19 @@ function StatsRow({ row, total = false }) {
   );
 }
 
-export default function RecordedBoxScore({ teams, playerBoxScore }) {
+export default function RecordedBoxScore({ teams, playerBoxScore, periodLabels }) {
   return (
     <div className="space-y-4 text-xs sm:text-sm">
       <div className="overflow-x-auto">
         <table className="text-center tabular-nums">
-          <caption className="pb-2 text-left font-semibold">Scoring by quarter</caption>
+          <caption className="pb-2 text-left font-semibold">
+            {periodLabels ? "Scoring by period" : "Scoring by quarter"}
+          </caption>
           <thead className="bg-gray-100">
             <tr>
               <th scope="col" className={`${cell} text-left`}>Team</th>
               {teams[0].Quarters.map((_, index) => (
-                <th key={index} scope="col" className={cell}>Q{index + 1}</th>
+                <th key={index} scope="col" className={cell}>{periodLabels?.[index] ?? `Q${index + 1}`}</th>
               ))}
               <th scope="col" className={cell}>Total</th>
             </tr>
