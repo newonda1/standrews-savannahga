@@ -1,4 +1,4 @@
-import { buildIdMap, getOpponentName } from "../dataUtils";
+import { buildIdMap, getOpponentName, getTeamUnassignedStats } from "../dataUtils";
 
 export function absUrl(path) {
   return new URL(path, window.location.origin).toString();
@@ -215,6 +215,9 @@ export function buildTeamGameTotals(gamesDataRaw, playerStatsDataRaw, schoolsDat
       for (const row of gameRows) {
         accumulateTeamGameStats(totals, row);
       }
+
+      const unassigned = getTeamUnassignedStats(game);
+      if (unassigned) accumulateTeamGameStats(totals, unassigned);
 
       applyOfficialGameFallbacks(totals, game);
 

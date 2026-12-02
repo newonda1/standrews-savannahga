@@ -83,7 +83,7 @@ export default function RecordedBoxScore({ teams, playerBoxScore, periodLabels }
                 </tr>
               </thead>
               <tbody>
-                {team.Players.map((row) => <StatsRow key={row.Name} row={row} />)}
+                {team.Players.map((row) => <StatsRow key={`${row.Number ?? "team"}-${row.Name}`} row={row} />)}
               </tbody>
               <tfoot>
                 <StatsRow row={team.Totals} total />

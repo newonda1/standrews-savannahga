@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { getPlayerName } from "../dataUtils";
 
-export default function GameBoxScore({ playerStats, players, teamName }) {
+export default function GameBoxScore({ playerStats, players, teamName, teamUnassignedStats = null }) {
   const playerName = (playerId) => getPlayerName(players, playerId);
   const getPlayerPhotoUrl = (playerId) => `/images/boys/basketball/players/${playerId}.jpg`;
 
@@ -26,10 +26,10 @@ export default function GameBoxScore({ playerStats, players, teamName }) {
     return (((fgm + 0.5 * thpm) / fga) * 100).toFixed(1);
   };
 
-  // Sum the same game records used by player and season pages.
+  // Include team events without assigning them to a player's record.
   const teamTotals = useMemo(() => {
     const sum = (key) =>
-      playerStats.reduce((acc, s) => acc + (Number(s?.[key]) || 0), 0);
+      playerStats.reduce((acc, s) => acc + (Number(s?.[key]) || 0), Number(teamUnassignedStats?.[key]) || 0);
 
     const totals = {
       Points: sum("Points"),
@@ -53,7 +53,11 @@ export default function GameBoxScore({ playerStats, players, teamName }) {
       EfgPct: calcEFG(totals.TwoPM, totals.ThreePM, totals.TwoPA, totals.ThreePA),
       FtPct: formatPct(totals.FTM, totals.FTA),
     };
-  }, [playerStats]);
+  }, [playerStats, teamUnassignedStats]);
+
+  const rows = teamUnassignedStats
+    ? [...playerStats, { ...teamUnassignedStats, PlayerID: null }]
+    : playerStats;
 
   return (
     <div className="overflow-x-auto">
@@ -82,31 +86,33 @@ export default function GameBoxScore({ playerStats, players, teamName }) {
         </thead>
 
         <tbody>
-          {playerStats.map((s) => {
+          {rows.map((s) => {
             const threePct = formatPct(s.ThreePM, s.ThreePA);
             const twoPct = formatPct(s.TwoPM, s.TwoPA);
             const efgPct = calcEFG(s.TwoPM, s.ThreePM, s.TwoPA, s.ThreePA);
             const ftPct = formatPct(s.FTM, s.FTA);
 
             return (
-              <tr key={s.PlayerGameStatsID ?? `${s.GameID}-${s.PlayerID}`}>
+              <tr key={s.PlayerID == null ? "team-unassigned" : s.PlayerGameStatsID ?? `${s.GameID}-${s.PlayerID}`}>
                 <td className="border px-2 py-1 align-middle text-left">
-                  <div className="flex items-center justify-start gap-2">
-                    <img
-                      src={getPlayerPhotoUrl(s.PlayerID)}
-                      alt={playerName(s.PlayerID)}
-                      onError={(e) => {
-                        e.currentTarget.src = "/images/common/logo.png";
-                      }}
-                      className="w-8 h-8 rounded-full object-cover border"
-                    />
-                    <Link
-                      to={`/athletics/boys/basketball/players/${s.PlayerID}`}
-                      className="text-blue-600 underline hover:text-blue-800"
-                    >
-                      {playerName(s.PlayerID)}
-                    </Link>
-                  </div>
+                  {s.PlayerID == null ? "Team / unassigned" : (
+                    <div className="flex items-center justify-start gap-2">
+                      <img
+                        src={getPlayerPhotoUrl(s.PlayerID)}
+                        alt={playerName(s.PlayerID)}
+                        onError={(e) => {
+                          e.currentTarget.src = "/images/common/logo.png";
+                        }}
+                        className="w-8 h-8 rounded-full object-cover border"
+                      />
+                      <Link
+                        to={`/athletics/boys/basketball/players/${s.PlayerID}`}
+                        className="text-blue-600 underline hover:text-blue-800"
+                      >
+                        {playerName(s.PlayerID)}
+                      </Link>
+                    </div>
+                  )}
                 </td>
 
                 <td className="border px-2 py-1 align-middle">{s.Points}</td>

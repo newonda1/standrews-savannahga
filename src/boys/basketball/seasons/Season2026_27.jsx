@@ -11,6 +11,7 @@ import {
   countsAsPlayerGame,
   getRosterEntriesForSeason,
   getRosterJerseyNumber,
+  getTeamUnassignedStats,
   hydrateGamesWithSchools,
 } from "../dataUtils";
 
@@ -290,8 +291,12 @@ function Season2026_27() {
         total[key] += safeNumber(player[key]);
       }
     }
+    for (const game of games) {
+      const unassigned = getTeamUnassignedStats(game);
+      for (const key of countingStatKeys) total[key] += safeNumber(unassigned?.[key]);
+    }
     return total;
-  }, [seasonTotals, teamGamesPlayed]);
+  }, [seasonTotals, teamGamesPlayed, games]);
 
   const getPlayerName = (playerId) => {
     const player = playersById.get(String(playerId));
@@ -386,6 +391,11 @@ function Season2026_27() {
       const total = totalsByGame.get(Number(stat.GameID));
       if (!total) continue;
       for (const key of Object.keys(total)) total[key] += safeNumber(stat[key]);
+    }
+    for (const game of games) {
+      const total = totalsByGame.get(Number(game.GameID));
+      const unassigned = getTeamUnassignedStats(game);
+      for (const key of Object.keys(total)) total[key] += safeNumber(unassigned?.[key]);
     }
     return totalsByGame;
   }, [games, playerStats]);

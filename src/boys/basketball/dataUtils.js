@@ -19,6 +19,25 @@ export const PLAYER_GAME_STAT_FIELDS = [
   "FTA",
 ];
 
+// Team events belong in team totals without being charged to an athlete.
+export function getTeamUnassignedStats(game) {
+  const rows = game?.BoxScore?.Teams?.[0]?.Players?.filter((row) => !row.PlayerID) || [];
+  if (!rows.length) return null;
+  const fields = {
+    Points: "PTS", Rebounds: "REB", Assists: "AST", Turnovers: "TO",
+    Steals: "STL", Blocks: "BLK", ThreePM: "ThreePM", ThreePA: "ThreePA",
+    FTM: "FTM", FTA: "FTA", OffensiveRebounds: "OREB",
+    DefensiveRebounds: "DREB", PersonalFouls: "PF",
+  };
+  const stats = {};
+  for (const [field, recordedField] of Object.entries(fields)) {
+    stats[field] = rows.reduce((sum, row) => sum + (Number(row[recordedField]) || 0), 0);
+  }
+  stats.TwoPM = rows.reduce((sum, row) => sum + (Number(row.FGM) || 0) - (Number(row.ThreePM) || 0), 0);
+  stats.TwoPA = rows.reduce((sum, row) => sum + (Number(row.FGA) || 0) - (Number(row.ThreePA) || 0), 0);
+  return Object.values(stats).some((value) => value !== 0) ? stats : null;
+}
+
 export function buildIdMap(items, key) {
   const map = new Map();
   for (const item of Array.isArray(items) ? items : []) {

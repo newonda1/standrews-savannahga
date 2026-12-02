@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { SCHOOLS_PATH, hydrateGamesWithSchools } from "../dataUtils";
+import { SCHOOLS_PATH, hydrateGamesWithSchools, getTeamUnassignedStats } from "../dataUtils";
 import RecordedBoxScore from "../components/RecordedBoxScore";
 import GameBoxScore from "../components/GameBoxScore";
 import PlayerLinkedText from "../components/PlayerLinkedText";
@@ -222,6 +222,7 @@ function GameDetail() {
                 playerStats={playerStats}
                 players={players}
                 teamName={recordedTeams[0].Name}
+                teamUnassignedStats={getTeamUnassignedStats(game)}
               />
             }
           />
