@@ -452,11 +452,11 @@
   {
     "season": 2026,
     "file": "2026.json",
-    "rows": 60,
-    "games": 5,
+    "rows": 72,
+    "games": 6,
     "Season": 2026,
     "Path": "/data/boys/basketball/playergamestats/2026.json",
-    "Rows": 60,
-    "Games": 5
+    "Rows": 72,
+    "Games": 6
   }
 ]
