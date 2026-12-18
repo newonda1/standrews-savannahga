@@ -19983,7 +19983,8 @@
   },
   {
     "GameID": 20261218,
-    "Opponent": "TBD (SCCPSS Holiday Classic)",
+    "OpponentID": "ga-burke-county-high-school-waynesboro",
+    "Opponent": "Burke County High School",
     "LocationType": "Neutral",
     "GameType": "Showcase",
     "Result": "",
@@ -19991,7 +19992,9 @@
     "OpponentScore": null,
     "Season": 2026,
     "IsComplete": "No",
-    "GameTime": "TBD",
+    "GameTime": "5:30",
+    "StartTime": "17:30",
+    "Venue": "Groves High School",
     "Tournament": "SCCPSS Holiday Classic"
   },
   {
