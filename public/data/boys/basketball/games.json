@@ -20328,7 +20328,8 @@
   },
   {
     "GameID": 20261219,
-    "Opponent": "TBD (SCCPSS Holiday Classic)",
+    "OpponentID": "sc-w-j-keenan-high-school-columbia",
+    "Opponent": "Keenan High School",
     "LocationType": "Neutral",
     "GameType": "Showcase",
     "Result": "",
@@ -20336,7 +20337,9 @@
     "OpponentScore": null,
     "Season": 2026,
     "IsComplete": "No",
-    "GameTime": "TBD",
+    "GameTime": "5:30",
+    "StartTime": "17:30",
+    "Venue": "Jenkins High School",
     "Tournament": "SCCPSS Holiday Classic"
   },
   {
