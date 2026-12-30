@@ -20862,7 +20862,8 @@
   },
   {
     "GameID": 20261230,
-    "Opponent": "TBD (Lemon Street Classic)",
+    "OpponentID": "ga-woodland-high-school-stockbridge",
+    "Opponent": "Woodland High School",
     "LocationType": "Neutral",
     "GameType": "Showcase",
     "Result": "",
@@ -20870,9 +20871,10 @@
     "OpponentScore": null,
     "Season": 2026,
     "IsComplete": "No",
-    "GameTime": "TBD",
+    "GameTime": "10:15",
+    "StartTime": "10:15",
     "Tournament": "Lemon Street Classic",
-    "Venue": "Marietta High School"
+    "Venue": "Marietta High School (Auxiliary Gym)"
   },
   {
     "GameID": 20270108,

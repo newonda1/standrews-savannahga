@@ -1403,6 +1403,13 @@
     "LogoSourceUrl": "https://image.maxpreps.io/school-mascot/a/8/a/a8a49212-5788-4b85-a71e-1a3a6750f2a5.gif?version=638651943111585860&width=128&height=128&auto=webp&format=pjpg"
   },
   {
+    "SchoolID": "ga-woodland-high-school-stockbridge",
+    "Name": "Woodland High School",
+    "City": "Stockbridge",
+    "State": "GA",
+    "Mascot": "Wolfpack"
+  },
+  {
     "SchoolID": "ga-woodville-tompkins-savannah",
     "Name": "Woodville-Tompkins",
     "City": "Savannah",
